@@ -1,0 +1,30 @@
+name: CPUUsagePlugin
+main: com.cpuplugin.CPUUsagePlugin
+version: 1.0.0
+api-version: 1.16
+description: 服务器CPU使用率监控插件
+author: 巧克力
+website: https://github.com
+
+commands:
+  cpu:
+    description: 查看服务器CPU使用率
+    usage: /<command> [monitor]
+    aliases: [cpuusage, usage]
+
+permissions:
+  cpuusage.*:
+    description: CPU使用率插件的所有权限
+    children:
+      cpuusage.use: true
+      cpuusage.monitor: true
+      cpuusage.admin: true
+  cpuusage.use:
+    description: 使用CPU使用率命令的基本权限
+    default: true
+  cpuusage.monitor:
+    description: 使用CPU监控模式的权限
+    default: op
+  cpuusage.admin:
+    description: CPU使用率插件的管理权限
+    default: op
